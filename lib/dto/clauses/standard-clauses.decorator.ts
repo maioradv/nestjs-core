@@ -38,6 +38,20 @@ export const IsEnumClause = (
   );
 };
 
+export const IsOneEnumClause = (
+  model: object,
+) => {
+  return applyDecorators(
+    ApiPropertyOptional({
+      enum:model,
+      description:'A string'
+    }),
+    IsOptional(),
+    IsEnum(model)
+  );
+};
+
+
 export const IsNumberClause = (
 
 ) => {
