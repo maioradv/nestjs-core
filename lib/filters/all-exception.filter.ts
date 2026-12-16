@@ -1,11 +1,12 @@
 import { ExceptionFilter, Catch, ArgumentsHost, HttpStatus } from '@nestjs/common';
 import { GqlContextType } from '@nestjs/graphql';
+import { McpContextType } from '@nestjs/mcp';
 import { Request, Response } from 'express';
 
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: any, host: ArgumentsHost): void {
-    if(host.getType<GqlContextType>() === 'graphql') {
+    if(host.getType<GqlContextType>() === 'graphql' || host.getType<McpContextType>() === 'mcp' ) {
       return exception;
     }
     const ctx = host.switchToHttp();

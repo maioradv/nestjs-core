@@ -1,2 +1,2 @@
-export * from './gql-throttler.guard'
+export * from './app-throttler.guard'
 export * from './resource.guard'

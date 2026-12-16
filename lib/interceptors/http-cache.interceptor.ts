@@ -1,6 +1,7 @@
 import { CacheInterceptor } from "@nestjs/cache-manager";
 import { ExecutionContext, Injectable } from "@nestjs/common";
 import { GqlContextType } from "@nestjs/graphql";
+import { McpContextType } from '@nestjs/mcp';
 import { Request } from "express";
 import { CACHE_DISABLED_KEY } from "../decorators";
 
@@ -13,6 +14,7 @@ export enum ApiCacheControl {
 export class HttpCacheInterceptor extends CacheInterceptor {
   protected isRequestCacheable(context: ExecutionContext): boolean {
     if(context.getType<GqlContextType>() === 'graphql') return false
+    if(context.getType<McpContextType>() === 'mcp') return false
 
     const cacheDisabled = this.reflector.getAllAndOverride<boolean>(CACHE_DISABLED_KEY, [
       context.getHandler(),
