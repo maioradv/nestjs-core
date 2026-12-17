@@ -1,6 +1,6 @@
 {
   "name": "@maioradv/nestjs-core",
-  "version": "3.2.2",
+  "version": "3.2.3",
   "description": "NestJS helpers by MaiorADV",
   "repository": "https://github.com/maioradv/nestjs-core.git",
   "author": "Maior ADV Srl",
@@ -37,10 +37,12 @@
     "image-size": "^2",
     "nest-winston": "^2",
     "nodemailer": "^10",
+    "reflect-metadata": "^0.2.2",
     "request-ip": "^3",
     "sharp": "^0.35.6",
     "winston": "^3",
-    "winston-daily-rotate-file": "^5"
+    "winston-daily-rotate-file": "^5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bcrypt": "^6",

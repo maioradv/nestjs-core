@@ -6,9 +6,10 @@ import { Request, Response } from 'express';
 @Catch()
 export class AllExceptionsFilter implements ExceptionFilter {
   catch(exception: any, host: ArgumentsHost): void {
-    if(host.getType<GqlContextType>() === 'graphql' || host.getType<McpContextType>() === 'mcp' ) {
+    if(host.getType<GqlContextType>() === 'graphql') {
       return exception;
     }
+    if(host.getType<McpContextType>() === 'mcp') return;
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
     const request = ctx.getRequest<Request>();
